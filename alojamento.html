@@ -4,50 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alojamento · Ninho D'Arara</title>
-  
-  <!-- Fontes do Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="css/estilos.css">
-  
-  <!-- Scripts -->
   <script src="js/menu.js" defer></script>
+  <script src="js/galeria-quartos.js" defer></script>
 </head>
 <body class="antialiased flex flex-col min-h-screen">
-
-  
-  <!-- CABEÇALHO-->
-  
   <header class="cabecalho-ninho text-white sticky top-0 z-50">
     <div class="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-y-3">
-      
-      
       <div class="flex items-center gap-3">
         <a href="index.html" class="logo-badge inline-block px-4 py-1.5 rounded-xl text-base sm:text-lg border border-white/60">
           NINHO D'ARARA
         </a>
-        <span class="text-xs sm:text-sm text-emerald-100 font-medium">
-          Alojamento Local &amp; Cafetaria
-        </span>
+        <span class="text-xs sm:text-sm text-emerald-100 font-medium">Alojamento Local &amp; Cafetaria</span>
       </div>
-
-      
-      <button
-        type="button"
-        id="menu-botao"
-        aria-expanded="false"
-        aria-controls="menu-principal"
-        class="md:hidden inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 px-3 py-1.5 text-xs uppercase font-semibold text-white hover:bg-emerald-800"
-      >
+      <button type="button" id="menu-botao" aria-expanded="false" aria-controls="menu-principal"
+        class="md:hidden inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 px-3 py-1.5 text-xs uppercase font-semibold text-white hover:bg-emerald-800">
         <span id="menu-icone" aria-hidden="true" class="text-base font-bold">☰</span>
         <span>Menu</span>
       </button>
-
-      <!-- Navegação Principal -->
       <nav id="menu-principal" aria-label="Principal" class="hidden md:block w-full md:w-auto">
         <ul class="flex flex-col md:flex-row md:items-center gap-1 sm:gap-2 text-sm pt-3 md:pt-0 border-t border-emerald-700/60 md:border-none">
           <li><a href="index.html" class="nav-link">Início</a></li>
@@ -59,212 +37,50 @@
           <li><a href="reserva.html" class="nav-link">Reservas</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
 
-  
-  <!-- CONTEÚDO PRINCIPAL-->
-  
   <main class="flex-1 mx-auto max-w-5xl w-full px-4 py-10">
-    
-    <!-- Título da Foto 3 -->
     <div class="text-center mb-10">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#204928]">
-        Os Nossos Quartos
-      </h1>
-      <p class="text-sm sm:text-base text-slate-600 mt-1">
-        Escolha o seu alojamento
-      </p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#204928]">Os Nossos Quartos</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-1">Escolha o seu alojamento</p>
     </div>
 
-    <!-- Lista dos 3 Cartões Horizontais da Foto 3 -->
-    <div class="flex flex-col gap-6">
-
-      
-      <!-- CARTÃO 1: Quarto Duplo Rústico-->
-      
-      <article class="card-quarto-horizontal p-5 flex flex-col md:flex-row items-center justify-between gap-6">
-        <!-- Espaço para Foto / Foto da Foto 3 -->
-        <div class="espaco-foto w-full md:w-56 h-36 flex-shrink-0 flex items-center justify-center">
-          <img
-            src="imagens/quarto-rustico.jpg"
-            alt="Quarto Duplo Rústico"
-          >
-          <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded">
-            Espaço para Foto
-          </span>
-        </div>
-
-        <!-- Descrição Central -->
-        <div class="flex-1 text-center md:text-left">
-          <h2 class="text-xl font-bold text-[#204928]">
-            Quarto Duplo Rústico
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Wi-Fi &bull; Vista Natureza &bull; WC Privativo
-          </p>
-          <p class="text-sm sm:text-base font-bold text-[#204928] mt-2">
-            Desde 85€ / noite
-          </p>
-        </div>
-
-        <!-- Botão Vermelho "Reservar Quarto" -->
-        <div class="w-full md:w-auto">
-          <a href="reserva.html?quarto=quarto-duplo" class="btn-vermelho w-full md:w-auto text-sm py-2.5 px-6">
-            Reservar Quarto
-          </a>
-        </div>
-      </article>
-
-      
-      <!-- CARTÃO 2: Suite Jardim-->
-      
-      <article class="card-quarto-horizontal p-5 flex flex-col md:flex-row items-center justify-between gap-6">
-        <!-- Espaço para Foto / Foto da Foto 3 -->
-        <div class="espaco-foto w-full md:w-56 h-36 flex-shrink-0 flex items-center justify-center">
-          <img
-            src="imagens/suite-jardim.jpg"
-            alt="Suite Jardim"
-          >
-          <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded">
-            Espaço para Foto
-          </span>
-        </div>
-
-        <!-- Descrição Central -->
-        <div class="flex-1 text-center md:text-left">
-          <h2 class="text-xl font-bold text-[#204928]">
-            Suite Jardim
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Wi-Fi &bull; Terraço Privado &bull; Pequeno-almoço
-          </p>
-          <p class="text-sm sm:text-base font-bold text-[#204928] mt-2">
-            Desde 110€ / noite
-          </p>
-        </div>
-
-        
-        <div class="w-full md:w-auto">
-          <a href="reserva.html?quarto=suite-jardim" class="btn-vermelho w-full md:w-auto text-sm py-2.5 px-6">
-            Reservar Quarto
-          </a>
-        </div>
-      </article>
-
-      
-      <!-- CARTÃO 3: Quarto Familiar Arara-->
-      
-      <article class="card-quarto-horizontal p-5 flex flex-col md:flex-row items-center justify-between gap-6">
-        
-        <div class="espaco-foto w-full md:w-56 h-36 flex-shrink-0 flex items-center justify-center">
-          <img
-            src="imagens/quarto-familiar.jpg"
-            alt="Quarto Familiar Arara"
-          >
-          <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded">
-            Espaço para Foto
-          </span>
-        </div>
-
-        
-        <div class="flex-1 text-center md:text-left">
-          <h2 class="text-xl font-bold text-[#204928]">
-            Quarto Familiar Arara
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Wi-Fi &bull; Vista Natureza &bull; Capacidade para 4
-          </p>
-          <p class="text-sm sm:text-base font-bold text-[#204928] mt-2">
-            Desde 135€ / noite
-          </p>
-        </div>
-
-        
-        <div class="w-full md:w-auto">
-          <a href="reserva.html?quarto=quarto-familiar" class="btn-vermelho w-full md:w-auto text-sm py-2.5 px-6">
-            Reservar Quarto
-          </a>
-        </div>
-      </article>
-
-     
-      <!-- CARTÃO 4: Bungalow Panorâmico -->
-      
-      <article class="card-quarto-horizontal p-5 flex flex-col md:flex-row items-center justify-between gap-6">
-        <!-- Espaço para Foto / Foto -->
-        <div class="espaco-foto w-full md:w-56 h-36 flex-shrink-0 flex items-center justify-center">
-          <img
-            src="imagens/bungalow.jpg"
-            alt="Bungalow Panorâmico"
-          >
-          <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded">
-            Espaço para Foto
-          </span>
-        </div>
-
-        <!-- Descrição Central -->
-        <div class="flex-1 text-center md:text-left">
-          <h2 class="text-xl font-bold text-[#204928]">
-            Bungalow Panorâmico
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Wi-Fi &bull; Varanda Panorâmica &bull; Vista Rio
-          </p>
-          <p class="text-sm sm:text-base font-bold text-[#204928] mt-2">
-            Desde 150€ / noite
-          </p>
-        </div>
-
-        
-        <div class="w-full md:w-auto">
-          <a href="reserva.html?quarto=bungalow-panoramico" class="btn-vermelho w-full md:w-auto text-sm py-2.5 px-6">
-            Reservar Quarto
-          </a>
-        </div>
-      </article>
-
-    </div>
-
+    <p id="estado-quartos" class="text-sm text-slate-600 text-center mb-4" role="status" aria-live="polite">A carregar quartos...</p>
+    <div id="lista-quartos" class="flex flex-col gap-6"></div>
   </main>
 
- 
-  <!-- RODAPÉ -->
-  <
+  <div id="modal-galeria-quartos" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Fotografias ampliadas do quarto" aria-hidden="true">
+    <div class="lightbox-conteudo w-full">
+      <div class="w-full flex justify-end mb-2">
+        <button type="button" id="fechar-galeria-quartos" class="lightbox-fechar" aria-label="Fechar fotografia ampliada" title="Fechar">&times;</button>
+      </div>
+      <div class="lightbox-area-imagem w-full">
+        <button type="button" id="galeria-quartos-anterior" class="lightbox-seta lightbox-seta-esquerda" aria-label="Foto anterior" title="Foto anterior">&#8249;</button>
+        <div class="lightbox-container-img">
+          <img id="imagem-ampliada-quarto" src="" alt="" class="lightbox-img">
+        </div>
+        <button type="button" id="galeria-quartos-seguinte" class="lightbox-seta lightbox-seta-direita" aria-label="Foto seguinte" title="Foto seguinte">&#8250;</button>
+      </div>
+      <p id="contador-galeria-quartos" class="text-white text-sm font-semibold mt-3" aria-live="polite"></p>
+    </div>
+  </div>
+
   <footer class="rodape-ninho mt-auto">
     <div class="mx-auto max-w-6xl px-4 py-8">
-      
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs sm:text-sm">
-        
-        <!-- Coluna 1: Morada -->
         <div>
           <h4 class="rodape-titulo">MORADA</h4>
-          <p class="text-emerald-100/90 leading-relaxed">
-            Rua da Natureza, 123<br>
-            Freguesia Verde
-          </p>
+          <p class="text-emerald-100/90 leading-relaxed">Rua da Natureza, 123<br>Freguesia Verde</p>
         </div>
-
-        <!-- Coluna 2: Contactos -->
         <div>
           <h4 class="rodape-titulo">CONTACTOS</h4>
-          <p class="text-emerald-100/90 leading-relaxed">
-            +351 962 868 426<br>
-            reservas@ninhodarara.pt
-          </p>
+          <p class="text-emerald-100/90 leading-relaxed">+351 962 868 426<br>reservas@ninhodarara.pt</p>
         </div>
-
-        <!-- Coluna 3: Horário -->
         <div>
           <h4 class="rodape-titulo">HORÁRIO</h4>
-          <p class="text-emerald-100/90 leading-relaxed">
-            Receção: 08:00 — 22:00<br>
-            Todos os dias
-          </p>
+          <p class="text-emerald-100/90 leading-relaxed">Receção: 08:00 — 22:00<br>Todos os dias</p>
         </div>
-
-        <!-- Coluna 4: Redes Sociais -->
         <div class="sm:text-right">
           <h4 class="rodape-titulo sm:text-right">REDES SOCIAIS</h4>
           <div class="flex gap-2 text-emerald-100 text-xs sm:justify-end">
@@ -275,16 +91,12 @@
             <a href="#" class="hover:text-emerald-300">Tripadvisor</a>
           </div>
         </div>
-
       </div>
-
-      <!-- Copyright Rodapé -->
       <div class="mt-8 pt-4 border-t border-emerald-800 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-emerald-200/70">
         <p>&copy; 2026/2027 Ninho D'Arara &bull; Aplicações Web &bull; ISCAC.</p>
+        <a href="admin/login.php" class="hover:text-emerald-100 underline">Área Reservada</a>
       </div>
-
     </div>
   </footer>
-
 </body>
 </html>

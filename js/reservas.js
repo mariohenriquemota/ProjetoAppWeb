@@ -1,16 +1,6 @@
-
-const PRECOS_QUARTOS = {
-  'quarto-duplo': { nome: 'Quarto Duplo Rústico', preco: 85 },
-  'suite-jardim': { nome: 'Suite Jardim com Terraço', preco: 110 },
-  'quarto-familiar': { nome: 'Quarto Familiar Arara', preco: 135 },
-  'bungalow-panoramico': { nome: 'Bungalow Panorâmico', preco: 150 }
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Ler quarto pré-selecionado a partir do URL (ex: reserva.html?quarto=suite-jardim)
+document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
   const quartoParam = params.get('quarto');
-
   const selectQuarto = document.querySelector('#quarto-select');
   const inputCheckIn = document.querySelector('#data-checkin');
   const inputCheckOut = document.querySelector('#data-checkout');
@@ -18,138 +8,76 @@ document.addEventListener('DOMContentLoaded', () => {
   const resumoCalculo = document.querySelector('#resumo-calculo');
   const formReserva = document.querySelector('#form-reserva');
   const mensagemSucesso = document.querySelector('#mensagem-sucesso');
+  const disponibilidade = document.querySelector('#estado-disponibilidade');
+  let quartos = [];
+  let epoca = 'baixa';
 
-  // Inicializar datas 
-  const hoje = new Date();
-  const hojeISO = hoje.toISOString().split('T')[0];
-  
-  const amanha = new Date();
-  amanha.setDate(hoje.getDate() + 1);
-  const amanhaISO = amanha.toISOString().split('T')[0];
+  try {
+    const response = await fetch('api/quartos.php');
+    const data = await response.json();
+    if (data.ok) {
+      quartos = data.quartos; epoca = data.epoca;
+      if (selectQuarto) {
+        selectQuarto.innerHTML = '<option value="">-- Selecione uma opção --</option>';
+        quartos.forEach(q => {
+          const option = document.createElement('option'); option.value = q.slug;
+          option.textContent = `${q.nome} (${Number(q.preco).toLocaleString('pt-PT')}€ / noite)`;
+          selectQuarto.appendChild(option);
+        });
+        if (quartoParam && quartos.some(q => q.slug === quartoParam)) selectQuarto.value = quartoParam;
+      }
+    }
+  } catch { if (selectQuarto) selectQuarto.innerHTML = '<option value="">Não foi possível carregar os quartos</option>'; }
 
-  const depoisDeAmanha = new Date();
-  depoisDeAmanha.setDate(hoje.getDate() + 2);
-  const depoisDeAmanhaISO = depoisDeAmanha.toISOString().split('T')[0];
-
+  const dateISO = d => { const x = new Date(d.getTime() - d.getTimezoneOffset()*60000); return x.toISOString().slice(0,10); };
+  const hoje = new Date(); const amanha = new Date(); amanha.setDate(hoje.getDate()+1);
+  const depois = new Date(); depois.setDate(hoje.getDate()+2);
   if (inputCheckIn && inputCheckOut) {
-    inputCheckIn.min = hojeISO;
-    inputCheckOut.min = amanhaISO;
+    inputCheckIn.min=dateISO(hoje); inputCheckOut.min=dateISO(amanha);
+    if(!inputCheckIn.value) inputCheckIn.value=dateISO(amanha);
+    if(!inputCheckOut.value) inputCheckOut.value=dateISO(depois);
+  }
+  function quartoAtual(){ return quartos.find(q=>q.slug===selectQuarto?.value); }
+  function noites(){ if(!inputCheckIn?.value||!inputCheckOut?.value)return 0; return Math.round((new Date(inputCheckOut.value+'T00:00:00')-new Date(inputCheckIn.value+'T00:00:00'))/86400000); }
+  function validarDatas(){ const ok=!!inputCheckIn?.value&&!!inputCheckOut?.value&&noites()>0; if(erroDatas)erroDatas.classList.toggle('hidden',ok); if(inputCheckOut)inputCheckOut.style.borderColor=ok?'':'#dc2626'; return ok; }
+  function atualizarResumo(){
+    const q=quartoAtual(); if(!resumoCalculo)return;
+    if(!q||noites()<=0){resumoCalculo.innerHTML='';return;}
+    const total=noites()*Number(q.preco);
+    resumoCalculo.innerHTML=`<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950 flex flex-col gap-1.5"><div class="flex justify-between items-center border-b border-emerald-200 pb-1.5"><span class="font-semibold text-emerald-900">${q.nome}</span><span class="bg-emerald-200 text-emerald-950 px-2 py-0.5 rounded font-bold">${Number(q.preco).toLocaleString('pt-PT')}€ / noite</span></div><div class="flex justify-between items-center text-emerald-800"><span>Estadia: ${noites()} ${noites()===1?'noite':'noites'} · Época ${epoca}</span><span class="text-sm font-extrabold text-[#e13a37]">Total: ${total.toLocaleString('pt-PT')} €</span></div></div>`;
+  }
+  async function verificarDisponibilidade(){
+    if(!quartoAtual()||!validarDatas()){if(disponibilidade)disponibilidade.textContent='';return false;}
+    try {const u=new URL('api/disponibilidade.php',location.href);u.searchParams.set('quarto',selectQuarto.value);u.searchParams.set('checkin',inputCheckIn.value);u.searchParams.set('checkout',inputCheckOut.value);const r=await fetch(u);const d=await r.json();if(disponibilidade){disponibilidade.textContent=d.mensagem||d.erro;disponibilidade.classList.toggle('text-red-600',!d.disponivel);disponibilidade.classList.toggle('text-emerald-700',!!d.disponivel);}return !!d.disponivel;}catch{if(disponibilidade)disponibilidade.textContent='Não foi possível verificar a disponibilidade.';return false;}
+  }
+  selectQuarto?.addEventListener('change',()=>{atualizarResumo();verificarDisponibilidade();});
+  inputCheckIn?.addEventListener('change',()=>{if(inputCheckIn.value){const d=new Date(inputCheckIn.value+'T00:00:00');d.setDate(d.getDate()+1);inputCheckOut.min=dateISO(d);if(inputCheckOut.value<=inputCheckIn.value)inputCheckOut.value=dateISO(d);}atualizarResumo();verificarDisponibilidade();});
+  inputCheckOut?.addEventListener('change',()=>{atualizarResumo();verificarDisponibilidade();});
+  document.querySelectorAll('input[name="metodo_pagamento"]').forEach(r=>r.addEventListener('change',()=>{const v=document.querySelector('input[name="metodo_pagamento"]:checked')?.value;document.querySelector('#bloco-codigo')?.classList.toggle('hidden',v!=='codigo');document.querySelector('#bloco-presencial')?.classList.toggle('hidden',v!=='presencial');}));
+  atualizarResumo(); await verificarDisponibilidade();
 
-    if (!inputCheckIn.value) inputCheckIn.value = amanhaISO;
-    if (!inputCheckOut.value) inputCheckOut.value = depoisDeAmanhaISO;
-
-    inputCheckIn.addEventListener('change', () => {
-      const dataIn = new Date(inputCheckIn.value);
-      if (!isNaN(dataIn.getTime())) {
-        dataIn.setDate(dataIn.getDate() + 1);
-        inputCheckOut.min = dataIn.toISOString().split('T')[0];
-        if (new Date(inputCheckOut.value) <= new Date(inputCheckIn.value)) {
-          inputCheckOut.value = dataIn.toISOString().split('T')[0];
-        }
+  formReserva?.addEventListener('submit',async e=>{
+    e.preventDefault(); if(!formReserva.checkValidity()){formReserva.reportValidity();return;} if(!validarDatas()){inputCheckOut.focus();return;}
+    const btn=formReserva.querySelector('button[type="submit"]'); if(btn){btn.disabled=true;btn.textContent='A processar reserva...';}
+    try{
+      const resp=await fetch('api/criar_reserva.php',{method:'POST',body:new FormData(formReserva)});
+      const respostaTexto=await resp.text();
+      let d;
+      try { d=JSON.parse(respostaTexto); }
+      catch { const detalhe=respostaTexto.replace(/\s+/g,' ').slice(0,220); alert(`Resposta inesperada do servidor (HTTP ${resp.status}). Detalhe: ${detalhe || 'vazia'}`); return; }
+      if(!resp.ok||!d.ok){alert(d.erro||'Não foi possível registar a reserva.');await verificarDisponibilidade();return;}
+      const r=d.reserva;
+      if(mensagemSucesso){
+        let extra=r.metodo==='codigo'?`<p class="text-xs mt-3">Código de pagamento: <strong class="text-lg tracking-widest">${r.codigo_pagamento}</strong><br>Introduza este código abaixo para simular a confirmação do pagamento.</p><form id="validar-pagamento" class="mt-3 flex flex-col sm:flex-row gap-2"><input type="hidden" name="codigo_reserva" value="${r.codigo}"><input name="codigo_pagamento" class="campo-input" placeholder="Código de pagamento" maxlength="6" required><button class="btn-vermelho px-4 py-2" type="submit">Validar pagamento</button></form>`:'<p class="text-xs mt-3">Pagamento presencial selecionado. A reserva ficará pendente até o administrador confirmar o pagamento na receção.</p>';
+        mensagemSucesso.innerHTML=`<h3 class="font-bold text-base">Reserva ${r.codigo} registada com sucesso</h3><p class="text-xs text-emerald-900 mt-1"><strong>${r.quarto}</strong> (${r.noites} noite(s)) · Total: <strong>${r.total}</strong><br>Estado do pagamento: <strong>pendente</strong></p>${extra}`;
+        mensagemSucesso.classList.remove('hidden');mensagemSucesso.scrollIntoView({behavior:'smooth',block:'center'});
+        document.querySelector('#validar-pagamento')?.addEventListener('submit',async ev=>{ev.preventDefault();const vr=await fetch('api/validar_pagamento.php',{method:'POST',body:new FormData(ev.currentTarget)});const vd=await vr.json();if(!vr.ok||!vd.ok){alert(vd.erro||'Código inválido.');return;}mensagemSucesso.innerHTML+=`<p class="font-bold text-emerald-800 mt-3">${vd.mensagem}</p>`;ev.currentTarget.remove();});
       }
-      validarDatas();
-      atualizarCalculoResumo();
-    });
-
-    inputCheckOut.addEventListener('change', () => {
-      validarDatas();
-      atualizarCalculoResumo();
-    });
-  }
-
-  if (selectQuarto) {
-    if (quartoParam && PRECOS_QUARTOS[quartoParam]) {
-      selectQuarto.value = quartoParam;
-    }
-    selectQuarto.addEventListener('change', atualizarCalculoResumo);
-  }
-
-  function validarDatas() {
-    if (!inputCheckIn || !inputCheckOut || !erroDatas) return true;
-    const inDate = new Date(inputCheckIn.value);
-    const outDate = new Date(inputCheckOut.value);
-
-    if (outDate <= inDate) {
-      erroDatas.classList.remove('hidden');
-      inputCheckOut.style.borderColor = '#dc2626';
-      return false;
-    } else {
-      erroDatas.classList.add('hidden');
-      inputCheckOut.style.borderColor = '';
-      return true;
-    }
-  }
-
-  function calcularNoites() {
-    if (!inputCheckIn || !inputCheckOut || !inputCheckIn.value || !inputCheckOut.value) return 1;
-    const inDate = new Date(inputCheckIn.value);
-    const outDate = new Date(inputCheckOut.value);
-    const diffTime = outDate.getTime() - inDate.getTime();
-    const noites = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return noites > 0 ? noites : 1;
-  }
-
-  function atualizarCalculoResumo() {
-    if (!resumoCalculo || !selectQuarto) return;
-    const infoQuarto = PRECOS_QUARTOS[selectQuarto.value];
-    
-    if (!infoQuarto) {
-      resumoCalculo.innerHTML = '';
-      return;
-    }
-
-    const noites = calcularNoites();
-    const total = noites * infoQuarto.preco;
-
-    resumoCalculo.innerHTML = `
-      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950 flex flex-col gap-1.5">
-        <div class="flex justify-between items-center border-b border-emerald-200 pb-1.5">
-          <span class="font-semibold text-emerald-900">${infoQuarto.nome}</span>
-          <span class="bg-emerald-200 text-emerald-950 px-2 py-0.5 rounded font-bold">${infoQuarto.preco}€ / noite</span>
-        </div>
-        <div class="flex justify-between items-center text-emerald-800">
-          <span>Estadia: ${noites} ${noites === 1 ? 'noite' : 'noites'}</span>
-          <span class="text-sm font-extrabold text-[#e13a37]">Total: ${total} €</span>
-        </div>
-      </div>
-    `;
-  }
-
-  // Executar o cálculo logo ao abrir
-  atualizarCalculoResumo();
-
-  // Validação no envio do formulário
-  if (formReserva) {
-    formReserva.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      // Verificar validação nativa de HTML5 (required, email, pattern, minlength)
-      if (!formReserva.checkValidity()) {
-        formReserva.reportValidity();
-        return;
-      }
-
-      // Validar se as datas estão corretas
-      if (!validarDatas()) {
-        inputCheckOut.focus();
-        return;
-      }
-
-      // Sucesso
-      if (mensagemSucesso) {
-        mensagemSucesso.classList.remove('hidden');
-        mensagemSucesso.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-
-      const submitBtn = formReserva.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '✓ Pedido Enviado!';
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = 'Confirmar Pedido de Reserva';
-        }, 4000);
-      }
-    });
-  }
+      formReserva.reset();
+      const modo=document.querySelector('input[name="metodo_pagamento"]:checked')?.value;
+      document.querySelector('#bloco-codigo')?.classList.toggle('hidden',modo!=='codigo');
+      document.querySelector('#bloco-presencial')?.classList.toggle('hidden',modo!=='presencial');
+      const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);const next=new Date(tomorrow);next.setDate(next.getDate()+1);inputCheckIn.value=dateISO(tomorrow);inputCheckOut.value=dateISO(next);atualizarResumo();if(disponibilidade)disponibilidade.textContent='';
+    }catch{alert('Erro de comunicação com o servidor PHP.');}finally{if(btn){btn.disabled=false;btn.textContent='Confirmar Pedido de Reserva';}}
+  });
 });

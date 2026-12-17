@@ -4,49 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Restaurante &amp; Cafetaria · Ninho D'Arara</title>
-  
-  <!-- Fontes do Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="css/estilos.css">
-  
-  <!-- Scripts -->
   <script src="js/menu.js" defer></script>
   <script src="js/carta.js" defer></script>
 </head>
 <body class="antialiased flex flex-col min-h-screen">
-
-  
-  <!-- CABEÇALHO -->
-  
   <header class="cabecalho-ninho text-white sticky top-0 z-50">
     <div class="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-y-3">
-      
-      <!-- Logótipo e Subtítulo -->
       <div class="flex items-center gap-3">
         <a href="index.html" class="logo-badge inline-block px-4 py-1.5 rounded-xl text-base sm:text-lg border border-white/60">
           NINHO D'ARARA
         </a>
-        <span class="text-xs sm:text-sm text-emerald-100 font-medium">
-          Alojamento Local &amp; Cafetaria
-        </span>
+        <span class="text-xs sm:text-sm text-emerald-100 font-medium">Alojamento Local &amp; Cafetaria</span>
       </div>
-
-      <!-- Botão Menu Mobile -->
-      <button
-        type="button"
-        id="menu-botao"
-        aria-expanded="false"
-        aria-controls="menu-principal"
-        class="md:hidden inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 px-3 py-1.5 text-xs uppercase font-semibold text-white hover:bg-emerald-800"
-      >
+      <button type="button" id="menu-botao" aria-expanded="false" aria-controls="menu-principal"
+        class="md:hidden inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 px-3 py-1.5 text-xs uppercase font-semibold text-white hover:bg-emerald-800">
         <span id="menu-icone" aria-hidden="true" class="text-base font-bold">☰</span>
         <span>Menu</span>
       </button>
-
-      <!-- Navegação Principal -->
       <nav id="menu-principal" aria-label="Principal" class="hidden md:block w-full md:w-auto">
         <ul class="flex flex-col md:flex-row md:items-center gap-1 sm:gap-2 text-sm pt-3 md:pt-0 border-t border-emerald-700/60 md:border-none">
           <li><a href="index.html" class="nav-link">Início</a></li>
@@ -58,69 +37,35 @@
           <li><a href="reserva.html" class="nav-link">Reservas</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
 
-  
-  <!-- HERO BANNER DA CAFETARIA -->
-  
   <section class="hero-ninho py-8 px-4 text-center">
     <div class="mx-auto max-w-3xl">
-      <span class="text-xs font-bold tracking-widest text-[#204928] uppercase">
-        SABORES LOCAIS &bull; CAFÉ AROMÁTICO
-      </span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#204928] mt-1 mb-2">
-        Cafetaria &amp; Restaurante
-      </h1>
-      <p class="text-sm text-slate-700">
-        Sabores caseiros e ingredientes frescos da região para saborear sem pressa.
-      </p>
+      <span class="text-xs font-bold tracking-widest text-[#204928] uppercase">SABORES LOCAIS &bull; CAFÉ AROMÁTICO</span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#204928] mt-1 mb-2">Cafetaria &amp; Restaurante</h1>
+      <p class="text-sm text-slate-700">Sabores caseiros e ingredientes frescos da região para saborear sem pressa.</p>
     </div>
   </section>
 
-  
-  <!-- CONTEÚDO DA EMENTA -->
-  
   <main class="flex-1 mx-auto max-w-4xl w-full px-4 py-10">
-
-    <!-- Card de Apresentação com as 2 Fotos do Menu (FRENTE PT e TRAS PT) -->
     <div class="card-destaque p-6 mb-10 flex flex-col lg:flex-row gap-6 items-center">
-      
-      <!-- Duas Fotos Lado a Lado no Mesmo Formato -->
       <div class="grid grid-cols-2 gap-4 w-full lg:w-auto flex-shrink-0">
-        
-        <!-- Foto 1: Frente da Carta -->
         <div class="card-foto-menu h-56 sm:h-64 w-full sm:w-44 md:w-52 rounded-xl overflow-hidden relative group cursor-pointer border border-emerald-900/10 shadow-sm"
-             data-index="0"
-             title="Clique para ver em ponto grande">
+             data-index="0" title="Clique para ver em ponto grande">
           <img src="imagens/FRENTE PT.jpg" alt="Carta Ninho D'Arara - Frente" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-          <!-- Overlay de hover com mensagem -->
           <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center text-white text-xs font-semibold gap-1.5 p-2 text-center">
-            <svg class="w-7 h-7 text-white drop-shadow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path>
-            </svg>
             <span class="bg-[#204928] px-2.5 py-1 rounded-md shadow text-xs">Clique para ampliar</span>
           </div>
         </div>
-
-        <!-- Foto 2: Trás da Carta -->
         <div class="card-foto-menu h-56 sm:h-64 w-full sm:w-44 md:w-52 rounded-xl overflow-hidden relative group cursor-pointer border border-emerald-900/10 shadow-sm"
-             data-index="1"
-             title="Clique para ver em ponto grande">
+             data-index="1" title="Clique para ver em ponto grande">
           <img src="imagens/TRAS PT.jpg" alt="Carta Ninho D'Arara - Verso" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-          
           <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center text-white text-xs font-semibold gap-1.5 p-2 text-center">
-            <svg class="w-7 h-7 text-white drop-shadow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path>
-            </svg>
             <span class="bg-[#204928] px-2.5 py-1 rounded-md shadow text-xs">Clique para ampliar</span>
           </div>
         </div>
-
       </div>
-
-      <!-- Texto de Apresentação -->
       <div class="flex-1">
         <h2 class="text-xl font-bold text-[#204928]">Carta &amp; Conceito Gastronómico</h2>
         <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
@@ -132,29 +77,15 @@
       </div>
     </div>
 
-    
-    <!-- SECÇÃO: ESPECIALIDADES -->
-    
     <section class="bg-white/70 p-6 sm:p-8 rounded-2xl border border-emerald-800/15 shadow-sm">
-      
       <div class="border-b-2 border-emerald-800/20 pb-3 mb-8">
-        <h2 class="text-2xl font-bold text-[#204928]">
-          Especialidades
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">
-          Uma seleção dos pratos e sabores mais apreciados no Ninho D'Arara.
-        </p>
+        <h2 class="text-2xl font-bold text-[#204928]">Especialidades</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Uma seleção dos pratos e sabores mais apreciados no Ninho D'Arara.</p>
       </div>
-
       <div class="flex flex-col gap-8">
-
-        <!-- 1. Especialidades de Pequeno-Almoço -->
         <div>
-          <h3 class="text-lg font-bold text-[#204928] mb-4 pb-1 border-b border-slate-200">
-            Pequeno-Almoço
-          </h3>
+          <h3 class="text-lg font-bold text-[#204928] mb-4 pb-1 border-b border-slate-200">Pequeno-Almoço</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between shadow-xs">
               <div>
                 <p class="font-bold text-slate-800">Panqueca Salty</p>
@@ -162,7 +93,6 @@
               </div>
               <span class="font-bold text-[#204928] ml-3 whitespace-nowrap">7,50€</span>
             </div>
-
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between shadow-xs">
               <div>
                 <p class="font-bold text-slate-800">Iogurte Bowl</p>
@@ -170,7 +100,6 @@
               </div>
               <span class="font-bold text-[#204928] ml-3 whitespace-nowrap">6,00€</span>
             </div>
-
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between shadow-xs">
               <div>
                 <p class="font-bold text-slate-800">Smoothie Bowl Frutos Vermelhos</p>
@@ -178,7 +107,6 @@
               </div>
               <span class="font-bold text-[#204928] ml-3 whitespace-nowrap">7,00€</span>
             </div>
-
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between shadow-xs">
               <div>
                 <p class="font-bold text-slate-800">Caramel Macchiato</p>
@@ -186,17 +114,11 @@
               </div>
               <span class="font-bold text-[#204928] ml-3 whitespace-nowrap">2,70€</span>
             </div>
-
           </div>
         </div>
-
-        <!-- 2. Especialidades de Almoço -->
         <div>
-          <h3 class="text-lg font-bold text-[#204928] mb-4 pb-1 border-b border-slate-200">
-            Almoço
-          </h3>
+          <h3 class="text-lg font-bold text-[#204928] mb-4 pb-1 border-b border-slate-200">Almoço</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between shadow-xs">
               <div>
                 <p class="font-bold text-slate-800">Hambúrguer de Vitela</p>
@@ -204,7 +126,6 @@
               </div>
               <span class="font-bold text-[#204928] ml-3 whitespace-nowrap">8,50€</span>
             </div>
-
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between shadow-xs">
               <div>
                 <p class="font-bold text-slate-800">Hambúrguer Frango Crispy</p>
@@ -212,7 +133,6 @@
               </div>
               <span class="font-bold text-[#204928] ml-3 whitespace-nowrap">9,00€</span>
             </div>
-
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between shadow-xs">
               <div>
                 <p class="font-bold text-slate-800">Bagel de Abacate</p>
@@ -220,7 +140,6 @@
               </div>
               <span class="font-bold text-[#204928] ml-3 whitespace-nowrap">7,50€</span>
             </div>
-
             <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between shadow-xs">
               <div>
                 <p class="font-bold text-slate-800">Salada de Camarão</p>
@@ -228,52 +147,27 @@
               </div>
               <span class="font-bold text-[#204928] ml-3 whitespace-nowrap">9,50€</span>
             </div>
-
           </div>
         </div>
-
       </div>
-
     </section>
-
   </main>
 
-  
-  <!-- RODAPÉ -->
-  
   <footer class="rodape-ninho mt-auto">
     <div class="mx-auto max-w-6xl px-4 py-8">
-      
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs sm:text-sm">
-        
-        <!-- Coluna 1: Morada -->
         <div>
           <h4 class="rodape-titulo">MORADA</h4>
-          <p class="text-emerald-100/90 leading-relaxed">
-            Rua da Natureza, 123<br>
-            0000-000 Arara
-          </p>
+          <p class="text-emerald-100/90 leading-relaxed">Rua da Natureza, 123<br>0000-000 Arara</p>
         </div>
-
-        <!-- Coluna 2: Contactos -->
         <div>
           <h4 class="rodape-titulo">CONTACTOS</h4>
-          <p class="text-emerald-100/90 leading-relaxed">
-            +351 962 868 426<br>
-            ola@ninhodarara.pt
-          </p>
+          <p class="text-emerald-100/90 leading-relaxed">+351 962 868 426<br>ola@ninhodarara.pt</p>
         </div>
-
-        <!-- Coluna 3: Horário -->
         <div>
           <h4 class="rodape-titulo">HORÁRIO</h4>
-          <p class="text-emerald-100/90 leading-relaxed">
-            Cafetaria: 08:00 — 20:00<br>
-            Reservas: todos os dias
-          </p>
+          <p class="text-emerald-100/90 leading-relaxed">Cafetaria: 08:00 — 20:00<br>Reservas: todos os dias</p>
         </div>
-
-        <!-- Coluna 4: Redes Sociais -->
         <div class="sm:text-right">
           <h4 class="rodape-titulo sm:text-right">REDES SOCIAIS</h4>
           <div class="flex gap-2 text-emerald-100 text-xs sm:justify-end">
@@ -284,62 +178,39 @@
             <a href="#" class="hover:text-emerald-300">Tripadvisor</a>
           </div>
         </div>
-
       </div>
-
-      <!-- Copyright Rodapé -->
       <div class="mt-8 pt-4 border-t border-emerald-800 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-emerald-200/70">
         <p>&copy; 2026/2027 Ninho D'Arara &bull; Aplicações Web &bull; ISCAC.</p>
+        <a href="admin/login.php" class="hover:text-emerald-100 underline">Área Reservada</a>
       </div>
-
     </div>
   </footer>
 
-  
-  <!-- AMPLIAÇÃO DA CARTA COM SETAS -->
-  
   <div id="modal-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Visualização da Carta">
-    
     <div class="lightbox-conteudo">
-      
-      <!-- Barra Superior da Caixa com Botão Fechar -->
       <div class="w-full flex justify-between items-center mb-2 px-1 text-white">
         <span class="text-xs sm:text-sm font-semibold tracking-wide">Carta do Restaurante &bull; Ninho D'Arara</span>
         <button type="button" id="fechar-lightbox" class="lightbox-fechar" aria-label="Fechar" title="Fechar">&times;</button>
       </div>
-
-      <!-- Área da Imagem com Setas de Navegação -->
       <div class="lightbox-area-imagem">
-        
-        <!-- Seta Esquerda -->
         <button type="button" id="seta-anterior" class="lightbox-seta lightbox-seta-esquerda" aria-label="Foto anterior" title="Foto anterior">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
           </svg>
         </button>
-
-        <!-- Container com a Imagem Ampliada -->
         <div class="lightbox-container-img">
           <img id="img-lightbox" src="imagens/FRENTE PT.jpg" alt="Carta Ninho D'Arara" class="lightbox-img" title="Clique para alternar o zoom">
         </div>
-
-        <!-- Seta Direita (Passar para o Verso do Menu) -->
         <button type="button" id="seta-seguinte" class="lightbox-seta lightbox-seta-direita" aria-label="Passar para o verso do menu" title="Passar para o verso do menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
           </svg>
         </button>
-
       </div>
-
-      <!-- Rodapé da Caixa do Lightbox -->
       <div class="w-full flex justify-between items-center text-[11px] text-white/75 mt-2 px-1">
         <span>Clique na imagem para aproximar ou afastar &bull; Prima <kbd class="px-1.5 py-0.5 bg-white/20 rounded font-mono">ESC</kbd> para fechar</span>
       </div>
-
     </div>
-
   </div>
-
 </body>
 </html>
