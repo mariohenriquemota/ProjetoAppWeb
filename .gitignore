@@ -1,3 +1,2 @@
-# Base SQLite local: pode conter reservas e dados de administracao
-data/*.sqlite
+# Ficheiros temporarios de journal SQLite
 data/*.sqlite-*
